@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="8dp"
+    android:background="@drawable/widget_background">
+
+    <!-- Accent bar -->
+    <ImageView
+        android:id="@+id/widget_accent_bar"
+        android:layout_width="4dp"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:layout_marginLeft="6dp"
+        android:background="#EC4899" />
+
+    <!-- Main Container -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_toRightOf="@id/widget_accent_bar"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp">
+
+        <!-- Top Header: Title and Quick Moods Row -->
+        <RelativeLayout
+            android:id="@+id/widget_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true">
+
+            <TextView
+                android:id="@+id/widget_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:text="Loveling Space ❤"
+                android:textColor="#EC4899"
+                android:textStyle="bold"
+                android:textSize="11sp" />
+
+            <!-- Quick Mood Buttons -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:orientation="horizontal">
+                
+                <TextView
+                    android:id="@+id/widget_mood_smile"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:gravity="center"
+                    android:text="😊"
+                    android:textSize="13sp" />
+                <TextView
+                    android:id="@+id/widget_mood_love"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:gravity="center"
+                    android:text="🥰"
+                    android:textSize="13sp" />
+                <TextView
+                    android:id="@+id/widget_mood_sad"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:gravity="center"
+                    android:text="😢"
+                    android:textSize="13sp" />
+                <TextView
+                    android:id="@+id/widget_mood_angry"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:gravity="center"
+                    android:text="😡"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Status & Partner Mood Indicator -->
+        <TextView
+            android:id="@+id/widget_mood"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/widget_header"
+            android:layout_marginTop="2dp"
+            android:text="Naila: Senang 😊"
+            android:textColor="#64748B"
+            android:textSize="9sp"
+            android:textStyle="bold" />
+
+        <!-- Message Body Section with Spotify Navigation arrows -->
+        <RelativeLayout
+            android:id="@+id/widget_browser_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/widget_mood"
+            android:layout_marginTop="8dp">
+
+            <!-- Prev Arrow -->
+            <TextView
+                android:id="@+id/widget_btn_prev"
+                android:layout_width="24dp"
+                android:layout_height="32dp"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:gravity="center"
+                android:text="◀"
+                android:textColor="#64748B"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Next Arrow -->
+            <TextView
+                android:id="@+id/widget_btn_next"
+                android:layout_width="24dp"
+                android:layout_height="32dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:gravity="center"
+                android:text="▶"
+                android:textColor="#64748B"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Message Info Box in the middle -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@id/widget_btn_prev"
+                android:layout_toLeftOf="@id/widget_btn_next"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp">
+
+                <!-- Dynamic media icon (VN, Video, Photo) -->
+                <TextView
+                    android:id="@+id/widget_media_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="6dp"
+                    android:text="💬"
+                    android:textSize="12sp" />
+
+                <!-- Message content -->
+                <TextView
+                    android:id="@+id/widget_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Menunggu kabar termanis..."
+                    android:textColor="#1E293B"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Message Image Container (visible if photo/video is attached) -->
+        <RelativeLayout
+            android:id="@+id/widget_image_container"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:layout_below="@id/widget_browser_row"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/widget_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop" />
+
+            <!-- Play button overlay for Video Notes -->
+            <ImageView
+                android:id="@+id/widget_video_play"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_centerInParent="true"
+                android:src="@android:drawable/ic_media_play"
+                android:visibility="gone" />
+        </RelativeLayout>
+
+        <!-- Footer section -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true">
+
+            <TextView
+                android:id="@+id/widget_sender"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:text="Dari: Naila"
+                android:textColor="#64748B"
+                android:textSize="9sp"
+                android:textStyle="italic" />
+
+            <!-- Row of Quick Actions -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:orientation="horizontal">
+
+                <!-- Instant Hug Button -->
+                <TextView
+                    android:id="@+id/widget_action_hug"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:background="@drawable/widget_button_bg"
+                    android:text="🫂 Peluk"
+                    android:textColor="#FFFFFF"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+
+                <!-- Instant Kiss Button -->
+                <TextView
+                    android:id="@+id/widget_action_kiss"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="3dp"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:background="@drawable/widget_button_bg"
+                    android:text="💋 Cium"
+                    android:textColor="#FFFFFF"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+
+                <!-- Instant Voice Note Button -->
+                <TextView
+                    android:id="@+id/widget_action_vn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="3dp"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:background="@drawable/widget_button_bg"
+                    android:text="🎤 VN"
+                    android:textColor="#FFFFFF"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+
+                <!-- Open Camera Button -->
+                <TextView
+                    android:id="@+id/widget_action_camera"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="3dp"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:background="@drawable/widget_button_bg_outline"
+                    android:text="📸 Foto"
+                    android:textColor="#EC4899"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+
+                <!-- Open Send Text Button -->
+                <TextView
+                    android:id="@+id/widget_action_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="3dp"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:background="@drawable/widget_button_bg_outline"
+                    android:text="✍ Tulis"
+                    android:textColor="#EC4899"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>
